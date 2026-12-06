@@ -9,17 +9,25 @@ on:
 
 jobs:
   website:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install asciidoctor
-      run: sudo gem install asciidoctor pygments.rb
+      run: sudo gem install --no-document asciidoctor rouge
     - name: Install hugo
-      uses: peaceiris/actions-hugo@v2
+      uses: peaceiris/actions-hugo@v3
       with:
         hugo-version: 'latest'
-        extended: true
+    - name: Install Dart Sass
+      env:
+        DART_SASS_VERSION: '1.108.2'
+      run: |
+        curl --fail --silent --show-error --location \
+          "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+          --output "$RUNNER_TEMP/dart-sass.tar.gz"
+        tar -xzf "$RUNNER_TEMP/dart-sass.tar.gz" -C "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
     - name: Create Build Environment
       run: cmake -E make_directory build
@@ -32,7 +40,7 @@ jobs:
 
     - name: Deploy
       if: github.ref == 'refs/heads/main'
-      uses: peaceiris/actions-gh-pages@v3
+      uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./docs/public/
