@@ -1,6 +1,6 @@
 title = "lexy"
 baseURL = "https://lexy.foonathan.net/"
-languageCode = "en-us"
+locale = "en-us"
 copyright = "2020-2025 Jonathan Müller and lexy contributors"
 
 disableKinds = ["RSS", "taxonomy"]
@@ -13,7 +13,7 @@ endLevel = 3
 source-highlighter = 'rouge'
 
 [security.exec]
-allow = ['^asciidoctor$']
+allow = ['^asciidoctor$', '^sass$']
 
 [params]
 tagline = "C++ parsing DSL"
