@@ -45,7 +45,7 @@
 As such, they are available without the Unicode database.</td></tr></tbody></table></div><div class=listingblock><div class=title><code>lexy/code_point.hpp</code></div><div class=content><pre class="rouge highlight"><code data-lang=cpp><span class=k>constexpr</span> <span class=kt>bool</span> <span class=nf>is_scalar</span><span class=p>()</span> <span class=k>const</span> <span class=k>noexcept</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>is_valid</span><span class=p>()</span> <span class=o>&amp;&amp;</span> <span class=o>!</span><span class=n>is_surrogate</span><span class=p>();</span>
-<span class=err>}</span></code></pre></div></div><div class="paragraph lead"><p>Returns <code>true</code> if the code point is valid and not a surrogate, <code>false</code> otherwise.</p></div></div><div class=sect2><h3 id=general_category>General Category</h3><div class=listingblock><div class=title><code>lexy/code_point.hpp</code></div><div class=content><pre class="rouge highlight"><code data-lang=cpp><span class=k>enum</span> <span class=n>general_category_t</span>
+<span class=p>}</span></code></pre></div></div><div class="paragraph lead"><p>Returns <code>true</code> if the code point is valid and not a surrogate, <code>false</code> otherwise.</p></div></div><div class=sect2><h3 id=general_category>General Category</h3><div class=listingblock><div class=title><code>lexy/code_point.hpp</code></div><div class=content><pre class="rouge highlight"><code data-lang=cpp><span class=k>enum</span> <span class=n>general_category_t</span>
 <span class=p>{</span>
     <span class=c1>// Enum values written in the same line are aliases.</span>
 

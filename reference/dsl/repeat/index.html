@@ -15,7 +15,7 @@
         <span class=k>constexpr</span> <span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>list</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>item</span><span class=p>,</span> <span class=n><em>separator</em></span> <span class=k>auto</span> <span class=n>sep</span><span class=p>);</span>
     <span class=p>};</span>
 
-    <span class=k>constexpr</span> <span class=n><em>repeat</em></span><em><span class=o>-</span><span class=n>dsl</span></em> <span class=n>repeat</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>count</span><span class=p>);</span>
+    <span class=k>constexpr</span> <span class=n><em>repeat</em></span><em><span class=o>-</span><span class=n>dsl</span></em> <span class=nf>repeat</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>count</span><span class=p>);</span>
 <span class=p>}</span></code></pre></div></div><div class="paragraph lead"><p><code>repeat</code> is not a rule, but a DSL for parsing something <code>N</code> times in sequence with optional separator in between,
 where <code>N</code> is determined as the result of parsing a <code>count</code> rule.</p></div><div class=paragraph><p>The actual rule is obtained by calling <code>operator()</code>, <code>capture()</code>, or <code>list()</code> on the result of <code>repeat()</code>.
 All three have the same parsing behavior and differ only in the values they produce.

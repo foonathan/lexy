@@ -14,7 +14,7 @@
         <span class=k>static</span> <span class=k>constexpr</span> <span class=n><em>peek</em></span> <span class=n>error</span><span class=p>;</span>
     <span class=p>};</span>
 
-    <span class=k>constexpr</span> <span class=n><em>peek</em></span> <span class=n>peek</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>rule</span><span class=p>);</span>
+    <span class=k>constexpr</span> <span class=n><em>peek</em></span> <span class=nf>peek</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>rule</span><span class=p>);</span>
 <span class=p>}</span></code></pre></div></div><div class="paragraph lead"><p><code>peek</code> is a <a href=/reference/dsl/branch/#doc>branch rule</a> that checks if <code>rule</code> matches without consuming anything.</p></div><div class=dlist><dl><dt class=hdlist1>Parsing</dt><dd><p>Tries to match <code>rule</code> in a new context.
 If that succeeds, the branch is taken without consuming anything.
 Otherwise, it raises an error.</p></dd><dt class=hdlist1>Branch parsing</dt><dd><p>Same as parsing, but backtracks instead of raising an error.</p></dd><dt class=hdlist1>Errors</dt><dd><p>A generic error with the specified <code>Tag</code> or <code>lexy::peek_failure</code> at the position where it started to match rule.
@@ -41,7 +41,7 @@ It then recovers without consuming additional input.</p></dd><dt class=hdlist1>V
         <span class=k>static</span> <span class=k>constexpr</span> <span class=n><em>peek_not</em></span> <span class=n>error</span><span class=p>;</span>
     <span class=p>};</span>
 
-    <span class=k>constexpr</span> <span class=n><em>peek_not</em></span> <span class=n>peek_not</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>rule</span><span class=p>);</span>
+    <span class=k>constexpr</span> <span class=n><em>peek_not</em></span> <span class=nf>peek_not</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>rule</span><span class=p>);</span>
 <span class=p>}</span></code></pre></div></div><div class="paragraph lead"><p><code>peek_not</code> is a <a href=/reference/dsl/branch/#doc>branch rule</a> that checks if <code>rule</code> does not match without consuming anything.</p></div><div class=dlist><dl><dt class=hdlist1>Parsing</dt><dd><p>Tries to match <code>rule</code> in a new context.
 If that does not succeed, the branch is taken without consuming anything.
 Otherwise, it raises an error.</p></dd><dt class=hdlist1>Branch parsing</dt><dd><p>Same as parsing, but backtracks instead of raising an error.</p></dd><dt class=hdlist1>Errors</dt><dd><p>A generic error with the specified <code>Tag</code> or <code>lexy::unexpected</code> covering everything <code>rule</code> would have consumed.

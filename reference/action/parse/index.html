@@ -38,7 +38,7 @@
 and the final error list of the <a href=/reference/action/validate/#error-callback>error callback</a>, which has type <code>error_type</code>.</p></div><div class="admonitionblock note"><table><tbody><tr><td class=icon><div class=title>Note</div></td><td class=content>The status and error list are identical to <a href=/reference/action/validate/#validate_result><code>lexy::validate_result</code></a>.</td></tr></tbody></table></div><div class=sect2><h3 id=_status>Status</h3><div class=listingblock><div class=title><code>lexy/action/parse.hpp</code></div><div class=content><pre class="rouge highlight"><code data-lang=cpp><span class=k>constexpr</span> <span class=k>explicit</span> <span class=k>operator</span> <span class=nf>bool</span><span class=p>()</span> <span class=k>const</span> <span class=k>noexcept</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>is_success</span><span class=p>();</span>
-<span class=err>}</span>
+<span class=p>}</span>
 
 <span class=k>constexpr</span> <span class=kt>bool</span> <span class=n>is_success</span><span class=p>()</span>         <span class=k>const</span> <span class=k>noexcept</span><span class=p>;</span> <b class=conum>(1)</b>
 <span class=k>constexpr</span> <span class=kt>bool</span> <span class=n>is_error</span><span class=p>()</span>           <span class=k>const</span> <span class=k>noexcept</span><span class=p>;</span> <b class=conum>(2)</b>

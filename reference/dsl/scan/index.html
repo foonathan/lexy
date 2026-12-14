@@ -44,7 +44,7 @@ Regardless of the top-level parse action, the overloads of <code>.parse()</code>
     <span class=p>};</span>
 
     <span class=k>template</span> <span class=o>&lt;</span><span class=k>typename</span> <span class=nc>Context</span><span class=p>,</span> <span class=k>typename</span> <span class=nc>Reader</span><span class=p>&gt;</span>
-    <span class=k>static</span> <span class=k>constexpr</span> <span class=n>scan_result</span> <span class=n>scan</span><span class=p>(</span><span class=n>lexy</span><span class=o>::</span><span class=n>rule_scanner</span><span class=o>&lt;</span><span class=n>Context</span><span class=p>,</span> <span class=n>Reader</span><span class=o>&gt;&amp;</span> <span class=n>scanner</span><span class=p>)</span>
+    <span class=k>static</span> <span class=k>constexpr</span> <span class=n>scan_result</span> <span class=nf>scan</span><span class=p>(</span><span class=n>lexy</span><span class=o>::</span><span class=n>rule_scanner</span><span class=o>&lt;</span><span class=n>Context</span><span class=p>,</span> <span class=n>Reader</span><span class=o>&gt;&amp;</span> <span class=n>scanner</span><span class=p>)</span>
     <span class=p>{</span>
         <span class=k>auto</span> <span class=n>open_hash_count</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
 
@@ -66,13 +66,13 @@ Regardless of the top-level parse action, the overloads of <code>.parse()</code>
                 <span class=c1>// We have a quote, count the next hashes.</span>
                 <span class=n>closing_hash_count</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
             <span class=p>}</span>
-            <span class=k>else</span> <span class=k>if</span> <span class=p>(</span><span class=n>scanner</span><span class=p>.</span><span class=n>branch</span><span class=p>(</span><span class=n>dsl</span><span class=o>::</span><span class=n>lit_c</span><span class=o>&lt;</span><span class=sc>&#39;#&#39;</span><span class=o>&gt;</span><span class=p>))</span>
+            <span class=k>else</span> <span class=nf>if</span> <span class=p>(</span><span class=n>scanner</span><span class=p>.</span><span class=n>branch</span><span class=p>(</span><span class=n>dsl</span><span class=o>::</span><span class=n>lit_c</span><span class=o>&lt;</span><span class=sc>&#39;#&#39;</span><span class=o>&gt;</span><span class=p>))</span>
             <span class=p>{</span>
                 <span class=c1>// Count a hash if necessary.</span>
                 <span class=k>if</span> <span class=p>(</span><span class=n>closing_hash_count</span> <span class=o>!=</span> <span class=o>-</span><span class=mi>1</span><span class=p>)</span>
                     <span class=o>++</span><span class=n>closing_hash_count</span><span class=p>;</span>
             <span class=p>}</span>
-            <span class=k>else</span> <span class=k>if</span> <span class=p>(</span><span class=n>scanner</span><span class=p>.</span><span class=n>is_at_eof</span><span class=p>())</span>
+            <span class=k>else</span> <span class=nf>if</span> <span class=p>(</span><span class=n>scanner</span><span class=p>.</span><span class=n>is_at_eof</span><span class=p>())</span>
             <span class=p>{</span>
                 <span class=c1>// Report an error for an unterminated literal.</span>
                 <span class=n>scanner</span><span class=p>.</span><span class=n>fatal_error</span><span class=p>(</span><span class=n>unterminated</span><span class=p>{},</span> <span class=n>scanner</span><span class=p>.</span><span class=n>begin</span><span class=p>(),</span> <span class=n>scanner</span><span class=p>.</span><span class=n>position</span><span class=p>());</span>

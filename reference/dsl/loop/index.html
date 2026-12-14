@@ -65,7 +65,7 @@ Consider <a href=/reference/dsl/identifier/#identifier><code>lexy::dsl::identifi
         <span class=k>return</span> <span class=n>then</span> <span class=o>+</span> <span class=n>while_</span><span class=p>(</span><span class=n>condition</span> <span class=o>&gt;&gt;</span> <span class=n>then</span><span class=p>);</span>
     <span class=p>}</span>
 
-    <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>do_while</span><span class=p>(</span><span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>then</span><span class=p>,</span>
+    <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>do_while</span><span class=p>(</span><span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>then</span><span class=p>,</span>
                                         <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>condition</span><span class=p>)</span>
     <span class=p>{</span>
         <span class=k>return</span> <span class=n>then</span> <span class=o>&gt;&gt;</span> <span class=n>while_</span><span class=p>(</span><span class=n>condition</span> <span class=o>&gt;&gt;</span> <span class=n>then</span><span class=p>);</span>

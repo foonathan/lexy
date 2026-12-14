@@ -27,7 +27,7 @@
         <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>opt_list</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>item</span><span class=p>,</span> <span class=n><em>separator</em></span> <span class=k>auto</span> <span class=n>sep</span><span class=p>)</span> <span class=k>const</span><span class=p>;</span>
     <span class=p>};</span>
 
-    <span class=k>constexpr</span> <span class=n><em>brackets</em></span><em><span class=o>-</span><span class=n>dsl</span></em> <span class=n>brackets</span><span class=p>(</span><span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>open</span><span class=p>,</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>close</span><span class=p>);</span>
+    <span class=k>constexpr</span> <span class=n><em>brackets</em></span><em><span class=o>-</span><span class=n>dsl</span></em> <span class=nf>brackets</span><span class=p>(</span><span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>open</span><span class=p>,</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=n>close</span><span class=p>);</span>
 <span class=p>}</span></code></pre></div></div><div class="paragraph lead"><p><code>brackets</code> is not a rule, but a DSL for specifying rules that all parse something surrounded by brackets.</p></div><div class=paragraph><p>Many rules require a <a href=/reference/dsl/branch/#doc>branch rule</a> as argument, like <a href=/reference/dsl/list/#list><code>lexy::dsl::list</code></a>.
 However, there isn’t always an easy way to check for a branch condition and sometimes the rule in question is always surrounded by brackets.
 Then you can use <code>brackets</code>:
@@ -42,35 +42,35 @@ As such, you don’t need to provide a branch condition anymore.</p></div><div c
 <code>lexy::dsl::brackets(open, close).limit(tokens…​).as_terminator()</code> is equivalent to <code>lexy::dsl::terminator(close).limit(tokens…​).as_terminator()</code>.</p></div></div><div class=sect2><h3 id=_bracketed_rules>Bracketed rules</h3><div class=listingblock><div class=title><code>lexy/dsl/brackets.hpp</code></div><div class=content><pre class="rouge highlight"><code data-lang=cpp><span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>operator</span><span class=p>()(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>rule</span><span class=p>)</span> <span class=k>const</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>open</span><span class=p>()</span> <span class=o>&gt;&gt;</span> <span class=n>as_terminator</span><span class=p>()(</span><span class=n>rule</span><span class=p>);</span>
-<span class=err>}</span>
+<span class=p>}</span>
 
 <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>try_</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>rule</span><span class=p>)</span> <span class=k>const</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>open</span><span class=p>()</span> <span class=o>&gt;&gt;</span> <span class=n>as_terminator</span><span class=p>().</span><span class=n>try_</span><span class=p>(</span><span class=n>rule</span><span class=p>);</span>
-<span class=err>}</span>
+<span class=p>}</span>
 
 <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>opt</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>rule</span><span class=p>)</span> <span class=k>const</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>open</span><span class=p>()</span> <span class=o>&gt;&gt;</span> <span class=n>as_terminator</span><span class=p>().</span><span class=n>opt</span><span class=p>(</span><span class=n>rule</span><span class=p>);</span>
-<span class=err>}</span>
+<span class=p>}</span>
 
 <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>list</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>item</span><span class=p>)</span> <span class=k>const</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>open</span><span class=p>()</span> <span class=o>&gt;&gt;</span> <span class=n>as_terminator</span><span class=p>().</span><span class=n>list</span><span class=p>(</span><span class=n>item</span><span class=p>);</span>
-<span class=err>}</span>
+<span class=p>}</span>
 <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>list</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>item</span><span class=p>,</span> <span class=n><em>separator</em></span> <span class=k>auto</span> <span class=n>sep</span><span class=p>)</span> <span class=k>const</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>open</span><span class=p>()</span> <span class=o>&gt;&gt;</span> <span class=n>as_terminator</span><span class=p>().</span><span class=n>list</span><span class=p>(</span><span class=n>item</span><span class=p>,</span> <span class=n>sep</span><span class=p>);</span>
-<span class=err>}</span>
+<span class=p>}</span>
 
 <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>opt_list</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>item</span><span class=p>)</span> <span class=k>const</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>open</span><span class=p>()</span> <span class=o>&gt;&gt;</span> <span class=n>as_terminator</span><span class=p>().</span><span class=n>opt_list</span><span class=p>(</span><span class=n>item</span><span class=p>);</span>
-<span class=err>}</span>
+<span class=p>}</span>
 <span class=k>constexpr</span> <span class=n><em>branch</em></span><em><span class=o>-</span><span class=n>rule</span></em> <span class=k>auto</span> <span class=nf>opt_list</span><span class=p>(</span><span class=n><em>rule</em></span> <span class=k>auto</span> <span class=n>item</span><span class=p>,</span> <span class=n><em>separator</em></span> <span class=k>auto</span> <span class=n>sep</span><span class=p>)</span> <span class=k>const</span>
 <span class=p>{</span>
     <span class=k>return</span> <span class=n>open</span><span class=p>()</span> <span class=o>&gt;&gt;</span> <span class=n>as_terminator</span><span class=p>().</span><span class=n>opt_list</span><span class=p>(</span><span class=n>item</span><span class=p>,</span> <span class=n>sep</span><span class=p>);</span>
-<span class=err>}</span></code></pre></div></div><div class="paragraph lead"><p>Parse something surrounded by brackets.</p></div><div class=paragraph><p>They are all entirely equivalent to the expression indicated above:
+<span class=p>}</span></code></pre></div></div><div class="paragraph lead"><p>Parse something surrounded by brackets.</p></div><div class=paragraph><p>They are all entirely equivalent to the expression indicated above:
 the result is a <a href=/reference/dsl/branch/#branch><code>branch</code></a> whose condition is <code>open()</code>,
 and then it parses <code>as_terminator().foo(…​)</code>, where the terminator is <code>close()</code>.</p></div></div></div></div><div class=sect1><h2 id=brackets-predefined>Predefined brackets</h2><div class=sectionbody><div class=listingblock><div class=title><code>lexy/dsl/brackets.hpp</code></div><div class=content><pre class="rouge highlight"><code data-lang=cpp><span class=k>namespace</span> <span class=n>lexy</span><span class=o>::</span><span class=n>dsl</span>
 <span class=p>{</span>

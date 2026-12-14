@@ -15,7 +15,7 @@ The input itself is unchanging and it produces a reader which remembers the curr
 <span class=k>concept</span> <span class=n>production</span> <span class=o>=</span> <span class=k>requires</span> <span class=p>{</span>
       <span class=p>{</span> <span class=n>T</span><span class=o>::</span><span class=n>production</span> <span class=p>}</span> <span class=o>-&gt;</span> <span class=n>rule</span><span class=p>;</span>
       <span class=p>{</span> <span class=n>T</span><span class=o>::</span><span class=n>whitespace</span> <span class=p>}</span> <span class=o>-&gt;</span> <span class=n>rule</span><span class=p>;</span>        <span class=c1>// optional</span>
-      <span class=p>{</span> <span class=n>T</span><span class=o>::</span><span class=n>value</span> <span class=p>}</span> <span class=o>-&gt;</span> <span class=n>callback</span><span class=o>-</span><span class=n>or</span><span class=o>-</span><span class=n>sink</span><span class=p>;</span> <span class=c1>// optional</span>
+      <span class=p>{</span> <span class=n>T</span><span class=o>::</span><span class=n>value</span> <span class=p>}</span> <span class=o>-&gt;</span> <span class=n>callback</span><span class=o>-</span><span class=k>or</span><span class=o>-</span><span class=n>sink</span><span class=p>;</span> <span class=c1>// optional</span>
 <span class=p>};</span></code></pre></div></div><div class=paragraph><p>The grammar is specified by <em>productions</em>: classes with a <code>::rule</code> member that specifies the <a href=/reference/dsl/#doc>rule</a>.
 They can optionally have a <code>::whitespace</code> member that controls <a href=/reference/dsl/whitespace/#doc>automatic whitespace skipping</a>.
 Both of those are specified in a C++ DSL.
