@@ -383,7 +383,7 @@ private:
             _buffer.commit(read);
 
             // Check whether we've read the entire line.
-            if (_buffer.write_data()[-1] == '\n')
+            if (read > 0 && _buffer.write_data()[-1] == '\n')  
             {
                 LEXY_MOV(reader).done();
                 return true;
